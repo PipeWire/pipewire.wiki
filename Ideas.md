@@ -5,3 +5,4 @@
 - decoders, demuxers probably based on ffmpeg would allows us to make playback pipelines
 - Think about file reading in a separate non-real-time thread
 - Think about reimplementing [[PulseAudio|PulseAudio]] features
+- Think about reimplementing [[JACK|JACK]] features
