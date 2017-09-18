@@ -6,7 +6,7 @@ Or Simple Plugin API is a plugin API with following features:
 - enumeration/configuration of per port parameters. These can be used to control
   allocation of buffers
 - application controlled buffer allocation with option to let the plugin
-  allocate memory. Buffers ar allocated statically and then given to the plugin.
+  allocate memory. Buffers are allocated statically and then given to the plugin.
 - arbitrary buffer metadata
 - buffers are passed around by id which is very fast and avoids the need for
   refcounting
