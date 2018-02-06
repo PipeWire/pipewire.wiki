@@ -12,8 +12,8 @@ How to test the current JACK support:
 
  - modify pipewire.conf, make sure these lines are uncommented:
 
-  load-module libpipewire-module-spa-monitor alsa/libspa-alsa alsa-monitor alsa
-  load-module libpipewire-module-jack
+load-module libpipewire-module-spa-monitor alsa/libspa-alsa alsa-monitor alsa
+load-module libpipewire-module-jack
 
 - restart pipewire, pipewire-monitor should list 2 nodes: 'freewheel' and 'system' with some jack
   related properties.
