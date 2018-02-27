@@ -1,11 +1,12 @@
 We would like to do:
 
- - provide a jack module (module-jack) that makes PipeWire work as a jack server, existing jack clients
-   can connect and do things.
- - All jack graph operations are mapped to PipeWire graphs
- - Jack clients can only run in a subgraph, regular pipewire clients in this graph are not visible to jack
-   clients
- - Think about jack transport and how this can be implemented with a more generic seeking and timing framework
+ - provide a drop-in replacement for libjack.so. Existing clients should work unmodified.
+ - All jack API calls are mapped to equivalent PipeWire calls
+ - Jack clients can only see ports marked with the dsp tags. These ports provide and consume float32 audio
+   in mono.
+ - PipeWire provides a DSP node that interfaces with the audio output mixer. Through the ports provided by this
+   node, jack clients (or native clients using the dsp profile) can connect to the devices.
+ - We would like to have the wakeup of jack clients be as lightweight as possible.
  - session handling through the PipeWire session handling API.
 
 How to test the current JACK support:
@@ -13,22 +14,18 @@ How to test the current JACK support:
  - modify pipewire.conf, make sure these lines are uncommented:
 ```
 load-module libpipewire-module-spa-monitor alsa/libspa-alsa alsa-monitor alsa
-load-module libpipewire-module-jack
+load-module libpipewire-audio-dsp
 ```
 
-- restart pipewire, pipewire-monitor should list 2 nodes: 'freewheel' and 'system' with some jack
-  related properties.
-- There should also be a link between the 'system' node and some ALSA sink node. You can change the
-  ALSA node that is linked with the "jack.node=<id>" property when loading the jack module like this
-  when the target device has id 15:
-```
-  load-module libpipewire-module-jack jack.node=15
-```
-
+- restart pipewire, pipewire-monitor should list a lot of new nodes nodes with ports marked with the port.dsp
+  property set to the dsp profile.
+- There should also be links between these dsp nodes and an ALSA sink node.
+- compile the pipewire-jack git module, this should give a libjack-pipewire.so shared library
 - in a console run a simple client like:
 ```
-  jack_simple_client
+LD_PRELOAD=<path-to-libs>/libjack-pipewire.so  jack_simple_client
 ```
-- it should play a beep sound. You can use a tool like Carla to see the graph and add more nodes.
+- it should play a beep sound. You can use a tool like Carla to see the graph and add more nodes and 
+  connections.
 
 
