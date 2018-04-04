@@ -52,7 +52,8 @@ Audio in PipeWire
   minimum required latency of all connected clients.
 
   This allows us to change the buffer size dynamically based on the use case of the
-  clients.
+  clients. This is essential to support both pro-audio and desktop audio clients
+  with the same audio server.
 
 * API
   
