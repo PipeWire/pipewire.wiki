@@ -67,4 +67,12 @@ Audio in PipeWire
   API. It will internally use converters to convert the format between client and
   server format. It will also adapt between client and server latencies and buffer
   sizes.
+
+* Graph changes
+
+  Graph changes in general become active in the next iteration of the graph. We will
+  not attempt to rewind the graph to get this latency lower than the current buffer
+  size of the iteration. This means new clients or volume changes are applied with at
+  most (the configurable) maximum latency of the graph (+-20ms by default).
+
  
