@@ -51,4 +51,15 @@ Audio in PipeWire
   This allows us to change the buffer size dynamically based on the use case of the
   clients.
 
+* API
+  
+  A client can make a node in the graph and exchange data with connected peer nodes.
+  This requires that the client provides data acceptable for the peers. For audio
+  filters this would mean float32 mono or multi-channel formats. This is not unlike
+  jack clients.
+
+  A more generic playback/record api is developed in the pw_stream API. It works well
+  for a single audio/video input or output stream and provides a simple queue/dequeue
+  API. It will internally use converters to convert the format between client and
+  server format.
  
