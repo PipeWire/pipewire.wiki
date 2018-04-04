@@ -65,5 +65,6 @@ Audio in PipeWire
   A more generic playback/record api is developed in the pw_stream API. It works well
   for a single audio/video input or output stream and provides a simple queue/dequeue
   API. It will internally use converters to convert the format between client and
-  server format.
+  server format. It will also adapt between client and server latencies and buffer
+  sizes.
  
