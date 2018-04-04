@@ -51,10 +51,4 @@ Audio in PipeWire
   This allows us to change the buffer size dynamically based on the use case of the
   clients.
 
-  
-
-
-  
-
-
-- Each audio device has its own graph of connected nodes
+ 
