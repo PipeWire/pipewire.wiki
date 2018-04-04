@@ -14,6 +14,9 @@ Audio in PipeWire
   or capture and the type of media (video playback, voip, pro audio...). It also
   needs to list its prefered latency and sample rate.
 
+  This information is used to filter and select the set of parameters (latency,
+  samplerate, buffers...) as well as a list and order of devices to use.
+
   Clients can ask for exclusive access to the devices. Depending on the requirements
   of other clients, this can be granted or not.
 
