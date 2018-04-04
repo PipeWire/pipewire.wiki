@@ -1,0 +1,60 @@
+Audio in PipeWire
+
+* Devices
+  
+  These are physical playback and recording points for audio.
+  Devices are woken up by a timer when data needs to be written of read. The timer
+  is set dynamically based on the amount of data in the device and desired latency.
+  Some devices are part of the same card and are woken up together.
+
+* Clients
+
+  When a client connects to PipeWire it needs to provide session information on how
+  it would like to interact with the system. This includes if it wants to do playback
+  or capture and the type of media (video playback, voip, pro audio...). It also
+  needs to list its prefered latency and sample rate.
+
+  Clients can ask for exclusive access to the devices. Depending on the requirements
+  of other clients, this can be granted or not.
+
+* Graphs
+
+  Each device has a graph. The device is the a 'driver' of the graph. This means it
+  starts the processing of all the nodes in the graph. 
+
+  When a node is linked to another node, their graphs are joined. The node is then
+  scheduled by the driver of the joined graph (if any).
+
+  When a graph with a driver is joined with another graph with a driver, one of the
+  driver devices is slaved to the other.
+
+* Formats
+
+  PipeWire supports arbitrary formats for the audio data. For practical purposes, and
+  interaction with existing jack clients we limit the formats of the audio processing
+  graph to:
+
+  - float 32 mono audio
+  - float 32 non-interleaved multi-channel audio
+
+  For exclusive access to the devices we allow any format supported by the device.
+
+* Scheduling
+
+  Buffers between node in the audio graph are allocated with a size that can hold
+  the configurable maximum latency of samples (+-20ms or 1024 samples, typically).
+
+  On each wakeup of the graph by the driver, the graph is run with a fixed buffer
+  size, smaller than the maximum latency. The buffer size is determined by the
+  minimum required latency of all connected clients.
+
+  This allows us to change the buffer size dynamically based on the use case of the
+  clients.
+
+  
+
+
+  
+
+
+- Each audio device has its own graph of connected nodes
