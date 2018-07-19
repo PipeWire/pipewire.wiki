@@ -40,7 +40,8 @@ Audio in PipeWire
   - float 32 mono audio
   - float 32 non-interleaved multi-channel audio
 
-  For exclusive access to the devices we allow any format supported by the device.
+  For exclusive access to the devices we allow any format/buffer size supported by the
+  device.
 
 * Scheduling
 
@@ -64,9 +65,11 @@ Audio in PipeWire
 
   A more generic playback/record api is developed in the pw_stream API. It works well
   for a single audio/video input or output stream and provides a simple queue/dequeue
-  API. It will internally use converters to convert the format between client and
-  server format. It will also adapt between client and server latencies and buffer
-  sizes.
+  API. The client can choose a maximum latency and an arbitrary format. The server is
+  responsible for converting between the buffer size and format of the server. We do
+  this to keep the client simple, allow more performance in the conversion by keeping
+  it in the server and to avoid waking up the client more often than its required
+  latency.
 
 * Graph changes
 
