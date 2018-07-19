@@ -81,12 +81,15 @@ Audio in PipeWire
 * Session management
 
   Session management involves keeping track of devices and their priorities. It also
-  involves keeping track of apps when what devices they connect to. It also involves
+  involves keeping track of apps and what devices they connect to. It also involves
   defining a policy for controls such a volume and hooking them into the streams
   and devices. All of this requires quite a lot of policy that we would like to manage
   outside of PipeWire.
 
-  The current plan is to make it possible to control this from outside PipeWire and
+  The current plan is to make it possible to control all this from outside PipeWire and
   GNOME has interest in implementing this policy in gnome-session-daemon. This would
   also make it possible to have better integration between the control center and the
   audio session for things like the equalizer or other effect processing plugins.
+
+  We would probably either have some simple module or example application that implements
+  a fallback policy to be used by other desktops.
