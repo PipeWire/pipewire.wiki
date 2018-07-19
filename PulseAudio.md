@@ -9,9 +9,7 @@ Some ideas for the implementation of PulseAudio features
  - we would want a client replacement library that speaks directly to PipeWire to make existing clients work 
    without changes.
  - we can share a volume/mute control between the mixer and the client, making volume changes very low overhead.
- - we would like to have resampling and channel mapping done in the client. This makes it easier to implement the
-   server. Because we can use a PipeWire graph in the client this should not be too much trouble. Also:
-   + most multimedia apps (vlc, GStreamer, mplayer, ..) implement resampling/channel mapping themselves and
-     always prefer the server to not touch the audio data.
-   + latency and quality of the resampling is at the control of the client.
-   - we might have to renegotiate buffers when the sink/format changes.
+ - we use the pw_stream API, this enables format conversion on the server and only wakes up the client with
+   the frequency depending on the requested latency, regardless of the buffer size of the server.
+ - We need precise timing support to be able to get the read and write pointers.
+ - Maybe we can use the pulseaudio config files to generate a UCM profile for the card.
