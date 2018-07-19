@@ -78,4 +78,15 @@ Audio in PipeWire
   size of the iteration. This means new clients or volume changes are applied with at
   most (the configurable) maximum latency of the graph (+-20ms by default).
 
- 
+* Session management
+
+  Session management involves keeping track of devices and their priorities. It also
+  involves keeping track of apps when what devices they connect to. It also involves
+  defining a policy for controls such a volume and hooking them into the streams
+  and devices. All of this requires quite a lot of policy that we would like to manage
+  outside of PipeWire.
+
+  The current plan is to make it possible to control this from outside PipeWire and
+  GNOME has interest in implementing this policy in gnome-session-daemon. This would
+  also make it possible to have better integration between the control center and the
+  audio session for things like the equalizer or other effect processing plugins.
