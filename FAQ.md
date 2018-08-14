@@ -33,4 +33,3 @@ compared to jack:
    slaving, similar to what a2j does. We also intend to add midi support like a2jmidid.
  - Dynamic latency, it adapts the buffer period to the lowest requested latency
  - Dynamic device suspend and resume. Unused devices are closed to save CPU.
-
