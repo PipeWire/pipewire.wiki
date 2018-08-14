@@ -50,3 +50,21 @@ problems:
   - Suspend of the JACK device is not implemented/possible
   - Passthrough on the JACK device is not possible
   - Individual streams in pulseaudio are not managed inside JACK
+
+### Why not just improve JACK instead
+
+ - The JACK API has no support for fd backed memory. For video it is important to leave the
+   pixels on the GPU instead of touching it with the CPU. It's not clear how this can be
+   added nicely. One option would be to embed more data into the port buffers. With an
+   extension to the protocol we could place a data structure in a local buffer with the
+   video fd.
+ - Current JACK implementations do not care about security of sandboxed clients.
+
+### Why not just improve PulseAudio instead
+
+ - The pulseaudio design does not allow for video buffers
+ - Pulseaudio design is not suited for the kind of low-latency we target. Too much logic
+   and context switches between the client and device.
+
+
+
