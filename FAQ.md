@@ -48,6 +48,8 @@ compared to jack:
    slaving, similar to what a2j does. We also intend to add midi support like a2jmidid.
  - Dynamic latency, it adapts the buffer period to the lowest requested latency. Smaller
    buffer sizes use more CPU but larger buffer sizes have more latency.
+ - Synchronous clients are providing data for the current processing cycle of the device(s).
+   There is no extra period of latency.
  - Dynamic device suspend and resume. Unused devices are closed to save CPU.
  - Implemented with sandboxing in mind.
 
@@ -60,6 +62,21 @@ we have the following rules:
    only operating in this format.
  - Format conversions are done at the input/output nodes. This means that conversions are done to
    and from devices and also to and from clients that use the stream API.
+
+### What kind of API will there be to interface with PipeWire
+
+A lowlevel API that allows you to create a node that you can then add to a local or remote
+processing graph. This API gives you full control over format and buffer negotiation, supports
+multiple input and outputs as well as controls, commands, events and parameters. The node will
+be part of the real-time processing graph and provides data for the current processing cycle
+of the graph. It is like the JACK client API but more powerful (and more complicated to use).
+
+The most used API will be the stream API. The idea is to create a stream object that allows you
+to play or record 1 stream from the server. You then receive callbacks when a buffer needs to be
+provided for playback or when a buffer is available for capture. The stream API has a server side
+component that will do format and buffer size conversions when requested. The stream API has simple
+controls for audio volume and video colorbalance. The stream API is asynchronous, the client is
+asked to provide data that will be used in the next processing cycle of the graph.
 
 ### What is wrong with JACK + pulseaudio
 
