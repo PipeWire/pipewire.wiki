@@ -64,6 +64,9 @@ problems:
 
 ### Why not just improve JACK instead
 
+ - JACK has no support for negotiating formats or buffers. This makes it hard to implement
+   anything like exclusive access to devices or more complicated buffer memory. PipeWire
+   attempts to keep the same goals as JACK but with adding format and buffer negotiation.
  - The JACK API has no support for fd backed memory. For video it is important to leave the
    pixels on the GPU instead of touching it with the CPU. It's not clear how this can be
    added nicely. One option would be to embed more data into the port buffers. With an
