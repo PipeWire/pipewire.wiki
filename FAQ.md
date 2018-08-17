@@ -63,6 +63,16 @@ we have the following rules:
  - Format conversions are done at the input/output nodes. This means that conversions are done to
    and from devices and also to and from clients that use the stream API.
 
+### What about pro video?
+
+It is not worked out yet. We probably want to do something similar to audio, meaning:
+
+ - We need a common format and buffer layout for all processing element. This probably needs
+   to be something that can be easily manipulated by GPUs, like textures on the GPU.
+ - a splitter/converter for video devices. We need to convert the v4l2 buffers to the common
+   format so that the filters can work on them. Likewise we need converters inside the server
+   side stream API to send/receive video in other formats.
+
 ### What kind of API will there be to interface with PipeWire
 
 A lowlevel API that allows you to create a node that you can then add to a local or remote
