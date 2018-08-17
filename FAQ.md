@@ -2,6 +2,17 @@
 
 No, it is under heavy development
 
+It is currently reasonably safe to use the remote API to connect to a PipeWire daemon and
+the stream API (stream.h) to send and retrieve data. I do not expect this API to change in
+incompatible ways.
+
+The protocol is not fixed yet; it is not safe to assume I will make backward compatible
+changes in the future. This means that it is not safe to assume that older versions of the
+library will be able to communicate with newer versions of the daemon (or vice versa). This
+is usually not a problem because both client and server share the same version of the
+library. It can be a problem when dealing with sandboxes that have their own (old) copy of
+PipeWire.
+
 ### Is PipeWire just another GStreamer?
 
 PipeWire is architecturally significantly different from GStreamer and is designed
