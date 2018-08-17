@@ -51,6 +51,16 @@ compared to jack:
  - Dynamic device suspend and resume. Unused devices are closed to save CPU.
  - Implemented with sandboxing in mind.
 
+### Isn't format negotiation bad for pro audio?
+
+Yes. Format conversions are not cheap and must be avoided. For audio processing in PipeWire
+we have the following rules:
+
+ - Filters and real-time clients must use float 32 mono audio. The audio processing graph is
+   only operating in this format.
+ - Format conversions are done at the input/output nodes. This means that conversions are done to
+   and from devices and also to and from clients that use the stream API.
+
 ### What is wrong with JACK + pulseaudio
 
 PulseAudio has a JACK backend that sends all the mixed streams to JACK. It however has some
@@ -79,6 +89,4 @@ problems:
  - The pulseaudio design does not allow for video buffers
  - Pulseaudio design is not suited for the kind of low-latency we target. Too much logic
    and context switches between the client and device.
-
-
 
