@@ -8,7 +8,7 @@ Some ideas for the implementation of PulseAudio features
  - Work on implementing the relevant modules
  - we would want a client replacement library that speaks directly to PipeWire to make existing clients work 
    without changes.
- - we can share a volume/mute control between the mixer and the client, making volume changes very low overhead.
+ - volume/mute control should be done with control streams, making volume changes very low overhead.
  - we use the pw_stream API, this enables format conversion on the server and only wakes up the client with
    the frequency depending on the requested latency, regardless of the buffer size of the server.
  - We need precise timing support to be able to get the read and write pointers.
