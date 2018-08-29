@@ -17,5 +17,6 @@ Or Simple Plugin API is a plugin API with following features:
   io area decides input/output pattern.
 - support for sparse streams such as subtitles
 - support for arbitrary buffer queuing and notification of buffer re-use
-- controllable properties with shared io area
+- controllable properties with control streams, either on the ports or with
+  metadata on the buffers.
 - precise timing information with shared io area
