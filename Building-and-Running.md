@@ -17,11 +17,11 @@ Run the PipeWire daemon and session manager
 
 In another console in the source directory set up the environment
 
-$ make shell
+    $ make shell
 
 Now you can run jack and pulseaudio apps
 
-$ jack_simple_client
+    $ jack_simple_client
 
 
 
