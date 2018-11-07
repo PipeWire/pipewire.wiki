@@ -16,15 +16,20 @@ Core
   * Set latency offset on devices
 
 - Monitor ports
-  * possibly just with ports on the DSP nodes.
+  * possibly just with ports on the DSP nodes. We can simply pass the mixed data from the input ports.
 
 - Device ID
   * Generate and remember unique device ids. We will have to do with what we have because
     alsa (or the hardware in general) does not always give us a unique identifier. Probably keep
-    a database of UUID mapped to device properties.
+    a database of UUID mapped to device properties then do a best effort finding the device with the
+    same properties.
 
 - Device reservation
   * with DBus to make sure we play nice when jack wants to run
+
+- Per node async
+  * Make it possible to run some nodes async to avoid them stalling the graph. Mostly for sandboxed
+    clients that we don't trust.
 
 - Code quality, misc improvements
   * The graph handling can be simplified and optimized, move the activation client side to avoid
