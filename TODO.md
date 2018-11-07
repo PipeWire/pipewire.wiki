@@ -26,11 +26,17 @@ Core
 - Device reservation
   * with DBus to make sure we play nice when jack wants to run
 
+- Code quality, misc improvements
+  * The graph handling can be simplified and optimized, move the activation client side to avoid
+    context switch to server.
+  * unit tests for various bits
+
 Streams
 
 - Calculate amount of buffering in audioconvert to get more accurate timings on clients
 - Peaks resampler for easy monitoring
 - More profiles, Dolby PLII, for example
+- audioconvert optimization, mostly using passthrough when possible.
 
 Session Manager
 
