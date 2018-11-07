@@ -22,7 +22,8 @@ Core
   * Generate and remember unique device ids. We will have to do with what we have because
     alsa (or the hardware in general) does not always give us a unique identifier. Probably keep
     a database of UUID mapped to device properties then do a best effort finding the device with the
-    same properties.
+    same properties. This might fail when multiple of the same devices come and go but we might tie the
+    previous UUID to the port it was plugged in to make it somewhat deterministic.
 
 - Device reservation
   * with DBus to make sure we play nice when jack wants to run
@@ -31,10 +32,23 @@ Core
   * Make it possible to run some nodes async to avoid them stalling the graph. Mostly for sandboxed
     clients that we don't trust.
 
+- Device topology/device management/UCM
+  * make device objects
+  * expose simple API on devices to expose a graph of the internal device with options to modify some 
+    aspects. Should be flexible enough to handle complex cameras as well.
+    Modifying the topology graph will create/remove device nodes on demand. Some hardware (on mobile) can
+    provide multiple devices that are mixed in hardware and that can be configured with different
+    latencies.
+  * modifying the topology would also be a way to implicitly select a UCM profile
+  * jack sensing, notify manager of jack plug/unplug
+
 - Code quality, misc improvements
   * The graph handling can be simplified and optimized, move the activation client side to avoid
     context switch to server.
   * unit tests for various bits
+  * Rework port buffer configuration. Output ports always allocate before the tee, Input ports use buffers on 
+    the port mixer.
+  * Port formats must be the same on the tee/mixer, we don't want to do conversion in mixer/tee
 
 Streams
 
@@ -60,15 +74,6 @@ Bluetooth
 - A2DP source
 - HSP/HFP
 - Possibly implement externally to keep encoders/decoders out of core
-
-Mixers
-
-- We want to use UCM for this
-
-Device topology
-
-- Expose simple API to expose a graph of the internal device with options to modify some 
-  aspects. Should be flexible enough to handle complex devices.
 
 Filters
 
