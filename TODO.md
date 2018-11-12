@@ -75,6 +75,12 @@ Bluetooth
 - HSP/HFP
 - Possibly implement externally to keep encoders/decoders out of core
 
+Combine sink/source
+
+- Add a node that simply takes N inputs and passes them on to N outputs, basically making one
+  nodes that feeds M DSP sinks/source. Mark this as a new combined sink/source for use in applications.
+  With the automatic clock slaving in each DSP, this should just work.
+
 Filters
 
 - Echo cancellation. Need to be careful to run the expensive code in a separate thread as to not
