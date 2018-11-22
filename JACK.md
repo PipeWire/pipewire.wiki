@@ -1,3 +1,22 @@
+# JACK and PipeWire
+
+We would like to have PipeWire take care of all audio devices but give an option to run
+JACK natively on demand.
+
+For this we would use the DBus device reservation API. As soon as JACK claims the device, we
+release it and substitute our device for a jack client. We would probably need to know who
+claimed the device so that we can know what api to use.
+
+From then on, PipeWire is a secure frontend for JACK. Sandboxed apps can use the jack
+emulation API to run in PipeWire while non-sandboxed apps run in the real JACK server.
+Because the PipeWire graph is driven by the JACK server, we can guarantee the same latency
+for sandboxed apps.
+
+From JACK, PipeWire would look like another client with in and out ports. We could also make
+a new client for each PipeWire stream or even node if this proves to be intersting.
+
+# PipeWire JACK implementation
+
 We would like to do:
 
  - provide a drop-in replacement for libjack.so. Existing clients should work unmodified.
