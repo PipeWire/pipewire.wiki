@@ -1,11 +1,17 @@
 Audio in PipeWire
 
 * Devices
+
+  Devices are the physical hardware cards. Cards can operate in different profiles.
+  Setting a profile on the device creates a number of sink and source nodes to perform
+  the data processing.
   
+* Nodes
+
   These are physical playback and recording points for audio.
-  Devices are woken up by a timer when data needs to be written of read. The timer
+  Nodes are woken up by a timer when data needs to be written of read. The timer
   is set dynamically based on the amount of data in the device and desired latency.
-  Some devices are part of the same card and are woken up together.
+  Some nodes are part of the same device and are woken up together.
 
 * Clients
 
@@ -22,8 +28,8 @@ Audio in PipeWire
 
 * Graphs
 
-  Each device has a graph. The device is the a 'driver' of the graph. This means it
-  starts the processing of all the nodes in the graph. 
+  Each node has a graph. The node is the a 'driver' of the graph. This means it
+  starts the processing of all the other nodes in the graph. 
 
   When a node is linked to another node, their graphs are joined. The node is then
   scheduled by the driver of the joined graph (if any).
