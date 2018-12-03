@@ -26,21 +26,25 @@ Core
     previous UUID to the port it was plugged in to make it somewhat deterministic.
 
 - Device reservation
-  * with DBus to make sure we play nice when jack wants to run
+  * with DBus to make sure we play nice when jack wants to run.
+  The idea is that when JACK takes away one of our sinks/sources we replace them in PipeWire
+  with jack clients. Apps would keep on running and we would still have our secure frontend to
+  sandboxed apps and all the desktop policy integration.
 
 - Per node async
   * Make it possible to run some nodes async to avoid them stalling the graph. Mostly for sandboxed
     clients that we don't trust.
 
 - Device topology/device management/UCM
-  * make device objects
   * expose simple API on devices to expose a graph of the internal device with options to modify some 
     aspects. Should be flexible enough to handle complex cameras as well.
     Modifying the topology graph will create/remove device nodes on demand. Some hardware (on mobile) can
     provide multiple devices that are mixed in hardware and that can be configured with different
     latencies.
   * modifying the topology would also be a way to implicitly select a UCM profile
-  * jack sensing, notify manager of jack plug/unplug
+  * When running a source/sink as JACK client, we could use the topology API to control the internal jack
+    graph.
+  * jack sensing, notify manager of jack plug/unplug and let the session manager change profiles if needed.
 
 - Code quality, misc improvements
   * The graph handling can be simplified and optimized, move the activation client side to avoid
@@ -56,6 +60,8 @@ Streams
 - Peaks resampler for easy monitoring
 - More profiles, Dolby PLII, for example
 - audioconvert optimization, mostly using passthrough when possible.
+- think about running the async part outside of the real-time thread, resampling and conversion might
+  be more expensive and might overflow our budget.
 
 Session Manager
 
