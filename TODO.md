@@ -5,11 +5,11 @@ Core
 - DLL on audio devices
   * This would generate a rate compared to either the system clock or against the
     current graph driver. This value can be used to adjust the rate of the device (if supported)
-    or drive a resampler (in DSP or client or..).
+    or drive a resampler (in DSP or client or..). (DONE)
 
 - Add resampler in DSP
-  * To adapt the device sample rate to the graph rate
-  * variable rate to implement clock slaving
+  * To adapt the device sample rate to the graph rate (WIP)
+  * variable rate to implement clock slaving (WIP)
 
 - Latency
   * Let nodes update their latency (playback/capture), possibly just do what jack does
@@ -57,7 +57,7 @@ Core
 Streams
 
 - Calculate amount of buffering in audioconvert to get more accurate timings on clients
-- Peaks resampler for easy monitoring
+- --Peaks resampler for easy monitoring--
 - More profiles, Dolby PLII, for example
 - audioconvert optimization, mostly using passthrough when possible.
 - think about running the async part outside of the real-time thread, resampling and conversion might
