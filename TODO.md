@@ -57,7 +57,7 @@ Core
 Streams
 
 - Calculate amount of buffering in audioconvert to get more accurate timings on clients
-- --Peaks resampler for easy monitoring--
+- Peaks resampler for easy monitoring (DONE)
 - More profiles, Dolby PLII, for example
 - audioconvert optimization, mostly using passthrough when possible.
 - think about running the async part outside of the real-time thread, resampling and conversion might
@@ -78,7 +78,7 @@ Services daemon
 Bluetooth
 
 - A2DP source
-- HSP/HFP
+- HSP/HFP  (WIP)
 - Possibly implement externally to keep encoders/decoders out of core
 
 Combine sink/source
