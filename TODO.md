@@ -91,4 +91,4 @@ Filters
 
 - Echo cancellation. Need to be careful to run the expensive code in a separate thread as to not
   stall the graph.
-- Equalizer. Perhaps some LADSPA or LV2 will do.
+- Equalizer. Perhaps some LADSPA or LV2 will do. LV2 might be problematic because it requires a shared hashtable for types that can be hard to implement in a real-time thread safe way over multiple processes...
