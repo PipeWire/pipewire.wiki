@@ -16,7 +16,7 @@ Core
   * Set latency offset on devices
 
 - Monitor ports
-  * possibly just with ports on the DSP nodes. We can simply pass the mixed data from the input ports.
+  * possibly just with ports on the DSP nodes. We can simply pass the mixed data from the input ports. (DONE)
 
 - Device ID
   * Generate and remember unique device ids. We will have to do with what we have because
