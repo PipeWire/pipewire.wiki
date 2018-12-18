@@ -53,6 +53,21 @@ compared to jack:
  - Dynamic device suspend and resume. Unused devices are closed to save CPU.
  - Implemented with sandboxing in mind.
 
+### Will PipeWire ever be as good as JACK?
+ 
+Unlikely, for some definitions of good.. there are some things that JACK can optimize for, like:
+
+- It can configure the alsa device with 2 periods with fixed small size. With the current ALSA
+driver implementations this can result in lower latencies than can be achieved with using a timer
+based mechanism (according to my experiments). Theoretically there should not be a difference but
+we are not there yet.
+- It does not need to care about security and can simply allocate all objects in one fixed piece
+of shared memory, this makes it much faster to get to the data you need and to introspect objects.
+- it does not need to care about negotiation of data formats or buffers, which makes it faster
+to build the graph and start processing.
+- It has a lot of support and history
+- We might not want to support freewheeling or other jack features..
+
 ### Isn't format negotiation bad for pro audio?
 
 Yes. Format conversions are not cheap and must be avoided. For audio processing in PipeWire
