@@ -13,7 +13,7 @@ Because the PipeWire graph is driven by the JACK server, we can guarantee the sa
 for sandboxed apps.
 
 From JACK, PipeWire would look like another client with in and out ports. We could also make
-a new client for each PipeWire stream or even node if this proves to be intersting.
+a new client for each PipeWire stream or even node if this proves to be interesting.
 
 # PipeWire JACK implementation
 
