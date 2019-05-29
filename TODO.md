@@ -8,8 +8,8 @@ Core
     or drive a resampler (in DSP or client or..). (DONE)
 
 - Add resampler in DSP
-  * To adapt the device sample rate to the graph rate (WIP)
-  * variable rate to implement clock slaving (WIP)
+  * To adapt the device sample rate to the graph rate (DONE)
+  * variable rate to implement clock slaving (DONE)
 
 - Latency
   * Let nodes update their latency (playback/capture), possibly just do what jack does
@@ -48,18 +48,18 @@ Core
 
 - Code quality, misc improvements
   * The graph handling can be simplified and optimized, move the activation client side to avoid
-    context switch to server.
-  * unit tests for various bits
+    context switch to server. (DONE)
+  * unit tests for various bits (WIP)
   * Rework port buffer configuration. Output ports always allocate before the tee, Input ports use buffers on 
-    the port mixer.
-  * Port formats must be the same on the tee/mixer, we don't want to do conversion in mixer/tee
+    the port mixer. (DONE)
+  * Port formats must be the same on the tee/mixer, we don't want to do conversion in mixer/tee (DONE)
 
 Streams
 
 - Calculate amount of buffering in audioconvert to get more accurate timings on clients
 - Peaks resampler for easy monitoring (DONE)
 - More profiles, Dolby PLII, for example
-- audioconvert optimization, mostly using passthrough when possible.
+- audioconvert optimization, mostly using passthrough when possible. (DONE)
 - think about running the async part outside of the real-time thread, resampling and conversion might
   be more expensive and might overflow our budget.
 
@@ -77,7 +77,7 @@ Services daemon
 
 Bluetooth
 
-- A2DP source
+- A2DP source (DONE)
 - HSP/HFP  (WIP)
 - Possibly implement externally to keep encoders/decoders out of core
 
