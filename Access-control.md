@@ -1,5 +1,5 @@
 PipeWire uses module-access to decide on the initial permissions of clients right
-after they connect. The access module can see the pid, uid and gid of the client from the credentials. This should allow it to classify the client as a flatpak or other contained app.
+after they connect. The access module can see the pid, uid, gid and security label of the client. This should allow it to classify the client as a flatpak or other contained app.
 
 The access module can set up permissions for objects but will usually let the session manager
 handle this. To do this, it updates the app properties with the type of app it detected and blocks the app from doing any further communication with the server until the permissions are configured.
