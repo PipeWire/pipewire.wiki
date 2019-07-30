@@ -44,7 +44,6 @@ Audio in PipeWire
   graph to:
 
   - float 32 mono audio
-  - float 32 non-interleaved multi-channel audio
 
   For exclusive access to the devices we allow any format/buffer size supported by the
   device.
@@ -66,16 +65,15 @@ Audio in PipeWire
   
   A client can make a node in the graph and exchange data with connected peer nodes.
   This requires that the client provides data acceptable for the peers. For audio
-  filters this would mean float32 mono or multi-channel formats. This is not unlike
-  jack clients.
+  filters this would mean float32 mono format. This is not unlike jack clients.
 
   A more generic playback/record api is developed in the pw_stream API. It works well
   for a single audio/video input or output stream and provides a simple queue/dequeue
-  API. The client can choose a maximum latency and an arbitrary format. The server is
-  responsible for converting between the buffer size and format of the server. We do
-  this to keep the client simple, allow more performance in the conversion by keeping
-  it in the server and to avoid waking up the client more often than its required
-  latency.
+  API. The client can choose a maximum latency and an arbitrary format. The client has
+  internal converters to adapt between the client and server format and buffer size.
+
+  This avoid running (expensive) conversion code in the server and simplifying things
+  because the server only needs to deal with one format.
 
 * Graph changes
 
