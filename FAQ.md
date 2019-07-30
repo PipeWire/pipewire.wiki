@@ -44,8 +44,9 @@ compared to jack:
  - Negotiation of buffers. A pool of buffers can be negotiated between instances and the
    memory is exchanged with fd passing. This makes it possible to share hardware surfaces
    and make video possible.
- - Dynamic sinks and sources. We intend to add hotplugging of devices and automatic
-   slaving, similar to what a2j does. We also intend to add midi support like a2jmidid.
+ - Dynamic sinks and sources. Devices can be hotplugged. There is automatic slaving between
+   devices similar to what a2j does when graphs are joined. We also intend to add midi
+   support like a2jmidid.
  - Dynamic latency, it adapts the buffer period to the lowest requested latency. Smaller
    buffer sizes use more CPU but larger buffer sizes have more latency.
  - Synchronous clients are providing data for the current processing cycle of the device(s).
