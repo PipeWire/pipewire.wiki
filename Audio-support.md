@@ -5,6 +5,9 @@ Audio in PipeWire
   Devices are the physical hardware cards. Cards can operate in different profiles.
   Setting a profile on the device creates a number of sink and source nodes to perform
   the data processing.
+
+  The session manager usually detects devices and creates Device objects in the PipeWire
+  daemon for the ones it wants to expose.
   
 * Nodes
 
@@ -12,6 +15,22 @@ Audio in PipeWire
   Nodes are woken up by a timer when data needs to be written of read. The timer
   is set dynamically based on the amount of data in the device and desired latency.
   Some nodes are part of the same device and are woken up together.
+
+  Nodes are usually created by the session manager based on the selected profile in the
+  device.
+
+  Nodes are usually wrapped in an adapter object that can do conversions (sample format,
+  samplerate, channels conversion and mixing as well as volume/mute control). An adapter
+  can also dynamically adjust the samplerate to match a master.
+
+  Nodes with an adapter are configured by setting an internal format and a port
+  configuration. The internal format defines the source/target format of the internal node
+  and the port config defines how this format is converted on the outputs/inputs. You
+  can, for example, configure the internal format as S16 stereo samples at 44.1KHz and the
+  port config as a 5.1 DSP configuration (one port per channel, float32 format).
+
+  A node (and adapter) can live entirely in the server or on the client and can be
+  scheduled independently without needing a server context switch.
 
 * Clients
 
@@ -60,6 +79,11 @@ Audio in PipeWire
   This allows us to change the buffer size dynamically based on the use case of the
   clients. This is essential to support both pro-audio and desktop audio clients
   with the same audio server.
+
+  Nodes without any dependencies are woken up first. When they finish processing they
+  atomically decrement the counters of the peer that depend on this node. When a
+  peer has no more dependencies it is woken up. This can happen without any interaction
+  with the PipeWire daemon.
 
 * API
   
