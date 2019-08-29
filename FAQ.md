@@ -53,6 +53,8 @@ compared to jack:
    There is no extra period of latency.
  - Dynamic device suspend and resume. Unused devices are closed to save CPU.
  - Implemented with sandboxing in mind.
+ - Some of the limitations of JACK are fixed. PipeWire has something similar to the JACK
+   transport that also supports looping, trick modes and lookahead of the scheduled timeline.
 
 ### Will PipeWire ever be as good as JACK?
  
