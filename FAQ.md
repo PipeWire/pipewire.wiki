@@ -69,6 +69,16 @@ to build the graph and start processing.
 - It has a lot of support and history
 - We might not want to support freewheeling or other jack features..
 
+### Are you using a push or pull model for scheduling
+
+PipeWire uses pull model. This means that the device wakes up at the last possible
+moment to pull in more data from all the nodes in the graph. This allows for the lowest
+possible latency between producing the data and consuming it.
+
+This is in contrast to GStreamer that mostly uses the push model. In this model, data is
+produced independently of the device and is then queued in the device or queues in front of
+the device (in case of video playback).
+
 ### Isn't format negotiation bad for pro audio?
 
 Yes. Format conversions are not cheap and must be avoided. For audio processing in PipeWire
