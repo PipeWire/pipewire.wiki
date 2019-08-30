@@ -89,7 +89,10 @@ we have the following rules:
  - Filters and real-time clients must use float 32 mono audio. The audio processing graph is
    only operating in this format.
  - Format conversions are done at the input/output nodes. This means that conversions are done to
-   and from devices and also to and from clients that use the stream API.
+   and from devices and also to and from clients that use the stream API
+ - This also means that the conversion code for clients runs in the context of the client and not
+   the server. This also avoids issues with having complicated code such as decoders running in
+   the server context.
 
 ### What about pro video?
 
