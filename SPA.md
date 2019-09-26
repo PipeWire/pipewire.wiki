@@ -1,6 +1,6 @@
 Or Simple Plugin API is a plugin API with following features:
 
-- unlimited input/output ports
+- unlimited input/output ports that can dynamically be created/removed
 - per port format enumeration and negotiation. Arbitrary extensible format
   description.
 - enumeration/configuration of per port parameters. These can be used to control
