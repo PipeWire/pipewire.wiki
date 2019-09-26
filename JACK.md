@@ -23,6 +23,7 @@ We would like to do:
  - All jack API calls are mapped to equivalent PipeWire calls
  - Jack clients can only see ports marked with the dsp tags. These ports provide and consume float32 audio
    in mono.
+ - PipeWire control ports (which can carry MIDI events among other things) are exposed as JACK midi ports.
  - A PipeWire session manager should provide DSP nodes that interfaces with the audio device and mix audio on the inputs. Through the ports provided by this node, jack clients (or native clients using compatible ports) can connect to the devices.
  - We would like to have the wakeup of jack clients be as lightweight as possible.
  - session handling through the PipeWire session handling API (to be designed).
