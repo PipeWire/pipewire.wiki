@@ -25,7 +25,7 @@ This would allow us to make something similar to the DSP audio path.
 
 # Vulkan
 
-There is a vulkan-compute source in the work branch that generates float32 RGBA buffers
+There is a vulkan-compute source in the master branch that generates float32 RGBA buffers
 in DMA-Buf. This seems to work well as a format. More tests need to be done to implement
 some vulkan shader filters and implement a vulkan swap chain in the SDL renderer.
 
