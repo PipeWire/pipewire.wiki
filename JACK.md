@@ -30,8 +30,8 @@ We would like to do:
 
 How to test the current JACK support:
 
- - you will need to check out the work branch
- - run the pw-uninstalled.sh script to set up library paths
+ - you will need to check out the master branch
+ - run the pw-uninstalled.sh script to set up library paths or run 'make shell'
  - modify pipewire.conf, make sure this line is uncommented at the end:
 ```
 exec build/src/examples/media-session
